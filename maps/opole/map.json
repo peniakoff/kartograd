@@ -1,0 +1,41 @@
+{
+  "id": "opole",
+  "title": "Slask - okolice Opola",
+  "center": { "lat": 50.46, "lon": 17.88 },
+  "horizontal_scale": 4,
+  "vertical_scale": 2,
+  "height_scale": 500,
+  "sea_floor": -12,
+  "western_sides": ["west"],
+  "edge_hills": { "north": 70, "east": 70, "south": 70, "west": 70 },
+  "rivers": {
+    "Odra": 48,
+    "Nysa Kłodzka": 32,
+    "Mała Panew": 28,
+    "Opava": 26,
+    "Kanał Gliwicki": 26,
+    "Kłodnica": 24,
+    "Osobłoga": 24,
+    "Ścinawa Niemodlińska": 22,
+    "Jemielnica": 22,
+    "Prudnik": 22,
+    "Stradunia": 22,
+    "Bierawka": 22,
+    "Ruda": 22,
+    "Psina": 22,
+    "Biała Głuchołaska": 22
+  },
+  "lakes": { "min_km2": 0.2, "skip_names": ["such", "osadow"] },
+  "forest": { "conifer_from_m": 100, "conifer_range_m": 600, "treeline_m": 1230 },
+  "rock": { "bare_from_m": 600, "alpine_from_m": 1250 },
+  "peaks": {
+    "Góra Świętej Anny": { "lat": 50.4558, "lon": 18.1696, "elevation_m": 408 },
+    "Ligocka Górka": { "lat": 50.4866, "lon": 18.1247, "elevation_m": 310 },
+    "Bukowa": { "lat": 50.5188, "lon": 18.2247, "elevation_m": 267 },
+    "Zakrzowska Szpica": { "lat": 50.5062, "lon": 18.0768, "elevation_m": 256 },
+    "Gogolińskie Wzgórze": { "lat": 50.4881, "lon": 18.0017, "elevation_m": 192 },
+    "Płoszczyniec": { "lat": 50.1573, "lon": 17.7788, "elevation_m": 324 },
+    "Biskupia Kopa": { "lat": 50.2567, "lon": 17.4286, "elevation_m": 889 },
+    "Solná hora": { "lat": 50.2108, "lon": 17.4538, "elevation_m": 867 }
+  }
+}

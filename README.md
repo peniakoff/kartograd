@@ -15,7 +15,8 @@ It is the sister project of [Kosmograd](https://github.com/peniakoff/kosmograd),
 
 | Map | Real area | Scale | Status |
 |---|---|---|---|
-| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, not yet loaded in the game |
+| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, loads in the game |
+| [Śląsk, okolice Opola](maps/opole/README.md) (Poland, Czechia) | 80 × 80 km | 1:4 | In preparation, loads in the map editor |
 
 ## Install a map
 
@@ -28,7 +29,7 @@ You need the game on Windows.
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-3. Open the map in the game's map editor. Add customs offices there before you play.
+3. Open the map in the game's map editor. If its page says that customs houses are missing, add them there before you play.
 
 The installer finds the game through Steam. If it cannot, add `-GamePath "D:\...\steamapps\common\SovietRepublic"`. It creates one new folder in `media_soviet\save_terraineditor` and never overwrites anything. To uninstall, delete that folder.
 
@@ -55,12 +56,14 @@ python -m venv .venv
 | `check` | Compares the finished files with the source data |
 | `pack` | Creates the ZIP for a release |
 
+Customs houses are placed by hand in the game's map editor. `python -m kartograd finish <map> <saved folder>` then takes the saved map back into the package, without the files that belong to the game.
+
 A new map is one folder in `maps/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add one and [docs/FORMAT.md](docs/FORMAT.md) for the game's terrain file format.
 
 ## Roadmap
 
-- [ ] Confirm the first map in the game
-- [ ] Customs offices on the border
+- [x] Confirm the first map in the game
+- [ ] Customs houses on every map
 - [ ] Resource deposits based on real geology
 - [ ] Steam Workshop release
 - [ ] More regions. [Suggest one](https://github.com/peniakoff/kartograd/issues/new?template=map-request.yml)

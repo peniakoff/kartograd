@@ -10,6 +10,7 @@ from rasterio.transform import Affine
 from shapely.geometry import LineString, mapping
 from shapely.ops import polygonize, unary_union
 
+from . import edges
 from .config import CELL, GRID, HALF, MapConfig
 from .sources import osm, transformer
 
@@ -190,5 +191,9 @@ def build(config: MapConfig) -> None:
         height[cells] = np.minimum(height[cells], -1.5)
         height[inner] = np.minimum(height[inner], -4)
     print(f"  {len(used)} lakes, game height {height.min():.1f} to {height.max():.1f} m, water {100 * (height < 0).mean():.1f}%")
+    rise, wooded = edges.build(config, height)
+    if rise.any():
+        print(f"  hills along the map edge, up to {rise.max():.0f} m")
+    np.savez_compressed(out / "hills.npz", rise=rise, wooded=wooded)
     np.save(out / "height.npy", height.astype("f4"))
     np.save(out / "ground.npy", ground)

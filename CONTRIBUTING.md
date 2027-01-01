@@ -17,11 +17,12 @@ Bug reports, map requests and new maps are welcome.
    | `rivers` | OpenStreetMap river name and channel width in game metres |
    | `lakes` | Smallest lake in km², and words in names of reservoirs that are normally dry |
    | `western_sides` | Map edges that border the West |
+   | `edge_hills` | Optional: map edges that get invented hills to hide the sea around the map, and their height in game metres |
    | `peaks` | Summits used to check accuracy |
 
 2. Run `python -m kartograd all <id>`. Every check must pass.
 3. Copy `build/<id>/preview.jpg` to the map folder and write a `README.md` with the scale, sources and known limits.
-4. Load the map in the game. If you have not done that, say so in its README.
+4. Install the package, open the map in the game's map editor and place customs houses on the border (bottom toolbar, civil buildings). Save, then run `python -m kartograd finish <id> <saved folder>` and `check` again. Say in the README what you tried in the game and what you did not.
 5. Run `python -m unittest discover -s tests`, add a line to `CHANGELOG.md` and open a pull request.
 
 ## Rules
