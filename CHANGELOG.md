@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (preview)
+
+- Fixed: the packages of 0.2.0 contained an older installer, which left out the map header saved by the game's editor. Use this version instead.
+
 ## 0.2.0 (preview)
 
 - New map: **Śląsk, okolice Opola**, 80 × 80 km at 1:4, with rocky ground for gravel quarries at twelve real quarry sites.

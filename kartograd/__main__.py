@@ -35,6 +35,8 @@ def _check(settings: config.MapConfig) -> None:
 def _pack(settings: config.MapConfig) -> None:
     if not settings.package_dir.exists():
         raise SystemExit(f"Nothing to pack. Run: python -m kartograd build {settings.id}")
+    for source in ("tools/install.ps1", "LICENSE", "NOTICE.md"):
+        shutil.copy(config.ROOT / source, settings.package_dir)
     name = settings.build_dir / f"kartograd-{settings.id}-{__version__}"
     print("  " + shutil.make_archive(str(name), "zip", settings.package_dir))
 
