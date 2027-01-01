@@ -13,14 +13,16 @@ It is the sister project of [Kosmograd](https://github.com/peniakoff/kosmograd),
 
 ## Maps
 
-| Map | Real area | Scale | Status |
-|---|---|---|---|
-| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, customs houses placed |
-| [Śląsk, okolice Opola](maps/opole/README.md) (Poland, Czechia) | 80 × 80 km | 1:4 | Preview, customs houses placed |
+| Map | Real area | Scale | Status | Steam Workshop |
+|---|---|---|---|---|
+| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, customs houses placed | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3868247794) |
+| [Śląsk, okolice Opola](maps/opole/README.md) (Poland, Czechia) | 80 × 80 km | 1:4 | Preview, customs houses placed | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3868246868) |
 
 ## Install a map
 
-You need the game on Windows.
+The easiest way is to subscribe to the map in the Steam Workshop, with the links in the table above.
+
+To install a map from this repository instead, you need the game on Windows:
 
 1. Download the map's ZIP from [Releases](https://github.com/peniakoff/kartograd/releases) and extract it.
 2. Open PowerShell in the extracted folder and run:
@@ -65,7 +67,7 @@ A new map is one folder in `maps/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for h
 - [x] Confirm the first map in the game
 - [ ] Customs houses on every map
 - [ ] Resource deposits based on real geology
-- [ ] Steam Workshop release
+- [x] Steam Workshop release
 - [ ] More regions. [Suggest one](https://github.com/peniakoff/kartograd/issues/new?template=map-request.yml)
 
 ## License

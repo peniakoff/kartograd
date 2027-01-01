@@ -2,6 +2,8 @@
 
 ![Map preview, north is up](preview.jpg)
 
+[Subscribe in the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3868246868)
+
 Silesia around Opole: the Odra valley with Krapkowice, Gogolin and Kędzierzyn-Koźle near the middle, the ridge of Góra Świętej Anny, the Niemodlin and Turawa forests, and the Opawskie Mountains in the south-west corner.
 
 | | |

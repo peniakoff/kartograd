@@ -2,6 +2,8 @@
 
 ![Map preview, north is up](preview.jpg)
 
+[Subscribe in the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3868247794)
+
 The Sudetes and their foreland: from Śnieżka and the Giant Mountains across the Jelenia Góra and Kłodzko valleys to the plains around Legnica and Świdnica, with the Czech side up to the Elbe (Labe).
 
 | | |
