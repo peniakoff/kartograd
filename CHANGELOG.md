@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- New map: **Śląsk, okolice Opola**, 80 × 80 km at 1:4. Customs houses are still being added.
+- New map: **Śląsk, okolice Opola**, 80 × 80 km at 1:4, with rocky ground for gravel quarries at twelve real quarry sites.
 - Dolny Śląsk: Sudety: wooded hills along the northern edge hide the sea around the map.
-- New map option `edge_hills`.
+- Both maps have three customs houses and a foreign power connection on the border, named after nearby towns and villages.
+- New map options `edge_hills` and `quarries`.
 - New step `finish`: takes a map saved in the game's editor back into the package.
 - Version 0.1.0 of the map was confirmed to load in the game.
 

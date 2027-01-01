@@ -13,10 +13,11 @@ Notes on the terrain files of Workers & Resources: Soviet Republic, game version
 | File | Content |
 |---|---|
 | `heightmap.dds` | 128-byte DDS header, then 2048² 32-bit floats, 0 to 1. The outermost samples are 0 |
-| `mask.dds` | 2048² RGBA8 texture weights. The blue channel is rock, all zero is grass |
+| `mask.dds` | 2048² RGBA8 texture weights. The blue channel is rock, all zero is grass. Gravel quarries look for rocky ground |
 | `collision.dta` | 2048² unsigned 16-bit values, `floor(height × 60000)`, **transposed** |
 | `quadtree.dta` | 120-byte header and 5461 nodes of 61 bytes |
 | `trees.bin` | Trees grouped by model |
+| `buildings.bin` | Buildings grouped by type |
 | `headerE.bin` | Map name in UTF-16 at byte 4 |
 | `script.ini` | Height range, location, border and texture settings |
 
@@ -39,7 +40,12 @@ Header: world y at byte 4, height scale at byte 40. Nodes are stored depth first
 
 1. u32 number of models, u32 `20 × trees + 68 × models`
 2. For each model: a 64-byte name, u32 count, then 17 bytes per tree: x, y, z as f32, the index of its quadtree leaf as i32, and one zero byte
-3. Four zero bytes
+3. Four zero bytes. The game's editor writes other values here and after the model names, which seem to be leftovers
+
+## buildings.bin
+
+1. u32 number of types, u32 size
+2. For each type: a 64-byte name, u32 count, then 70 bytes per building with its x, y, z as f32 at byte 16
 
 ## Border
 

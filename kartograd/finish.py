@@ -3,23 +3,31 @@
 from __future__ import annotations
 
 import json
-import re
 import shutil
+import struct
 from pathlib import Path
 
+from . import quarries
 from .config import MapConfig
 
 INSTALLER_WRITES = {"script.ini"}
 BORDER_BUILDINGS = {
-    b"zoll_sahy": "small customs house", b"zoll_siatre": "medium customs house", b"zoll_milhost": "large customs house",
-    b"foreign_eletric_player": "foreign power connection", b"eletric_transformator_customin": "foreign power connection",
-    b"foreign_pipe_player": "foreign pipeline",
+    "zoll_sahy": "small customs house", "zoll_siatre": "medium customs house", "zoll_milhost": "large customs house",
+    "foreign_eletric_player": "foreign power connection", "eletric_transformator_customin": "foreign power connection",
+    "foreign_pipe_player": "foreign pipeline",
 }
+NAME_SIZE, RECORD_SIZE = 64, 70     # buildings.bin: types, each with a name, a count and that many records
 
 
 def border_buildings(data: bytes) -> list[str]:
     """What really stands on the border, in the order of buildings.bin."""
-    return [BORDER_BUILDINGS[match] for match in re.findall(b"|".join(BORDER_BUILDINGS), data)]
+    found, offset = [], 8
+    for _ in range(struct.unpack_from("<I", data)[0]):
+        name = data[offset : offset + NAME_SIZE].split(b"\0")[0].decode("latin-1")
+        count = struct.unpack_from("<I", data, offset + NAME_SIZE)[0]
+        offset += NAME_SIZE + 4 + count * RECORD_SIZE
+        found += [BORDER_BUILDINGS[name]] * count if name in BORDER_BUILDINGS else []
+    return found
 
 
 def border(script: str) -> list[str]:
@@ -49,4 +57,6 @@ def run(config: MapConfig, saved: Path) -> None:
     install["border"] = border((saved / "script.ini").read_bytes().decode("latin-1"))
     settings.write_text(json.dumps(install, indent=1), encoding="utf-8")
     print(f"  {len(changed)} files taken from {saved}")
+    if config.raw.get("quarries"):
+        print(f"  {len(config.raw['quarries'])} quarries, {quarries.add(config, files):,} trees removed there")
     print(f"  on the border: {', '.join(border_buildings((saved / 'buildings.bin').read_bytes())) or 'nothing'}")

@@ -18,6 +18,7 @@ Bug reports, map requests and new maps are welcome.
    | `lakes` | Smallest lake in km², and words in names of reservoirs that are normally dry |
    | `western_sides` | Map edges that border the West |
    | `edge_hills` | Optional: map edges that get invented hills to hide the sea around the map, and their height in game metres |
+   | `quarries` | Optional: real quarries with `lat`, `lon` and `radius_m` in real metres. They become rocky ground without trees, which gravel quarries in the game need |
    | `peaks` | Summits used to check accuracy |
 
 2. Run `python -m kartograd all <id>`. Every check must pass.

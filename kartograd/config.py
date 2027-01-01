@@ -74,6 +74,9 @@ def validate(raw: dict) -> list[str]:
     for side, top in raw.get("edge_hills", {}).items():
         if side not in ("north", "east", "south", "west") or not 0 < top <= 200:
             problems.append("edge_hills needs a side (north, east, south, west) and a height up to 200 game metres")
+    for name, quarry in raw.get("quarries", {}).items():
+        if quarry.keys() != {"lat", "lon", "radius_m"} or not 0 < quarry["radius_m"] <= 3000:
+            problems.append(f"quarry {name} needs lat, lon and a radius_m up to 3000 real metres")
     return problems
 
 

@@ -9,7 +9,7 @@ import shutil
 import numpy as np
 from PIL import Image
 
-from . import formats
+from . import formats, quarries
 from .config import CELL, GRID, HALF, ROOT, MapConfig
 from .terrain import TREES
 
@@ -90,6 +90,7 @@ def _rock(config: MapConfig, height, ground, cover) -> tuple[np.ndarray, np.ndar
             alpine * np.clip((slope - 0.3) / 0.4, 0, 1),
         ),
     )
+    rock = np.maximum(rock, quarries.rock(config))
     rock[height < 0.7] = 0
     return rock, gx, gy
 
@@ -135,6 +136,8 @@ def build(config: MapConfig) -> None:
         raise SystemExit("Terrain does not fit: increase height_scale or lower sea_floor")
     trees = _forest(config, natural, height, ground, cover, hills["wooded"])
     rock, gx, gy = _rock(config, height, ground, cover)
+    dug = quarries.rock(config)
+    trees = {name: points[~quarries.cleared(dug, points[:, 0], points[:, 2])] for name, points in trees.items()}
 
     package = config.package_dir
     shutil.rmtree(package, ignore_errors=True)
