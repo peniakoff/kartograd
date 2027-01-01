@@ -6,7 +6,7 @@
 
 | Data | Used for | Terms |
 |---|---|---|
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Courses of rivers, outlines of lakes and reservoirs | © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Courses of rivers, outlines of lakes and reservoirs, sites of quarries | © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | [ESA WorldCover 2021 v200](https://esa-worldcover.org/en/data-access) | Forests, bare rock | © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) | Elevation | See below |
 

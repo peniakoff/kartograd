@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from . import formats, quarries
-from .config import CELL, GRID, HALF, ROOT, MapConfig
+from .config import CELL, GRID, HALF, MapConfig
 from .terrain import TREES
 
 BARE = 60
@@ -160,7 +160,4 @@ def build(config: MapConfig) -> None:
         "border": border(height, config.raw.get("western_sides", ["west"])),
     }
     (package / "map.json").write_text(json.dumps(install, indent=1), encoding="utf-8")
-    shutil.copy(ROOT / "tools" / "install.ps1", package)
-    for name in ("LICENSE", "NOTICE.md"):
-        shutil.copy(ROOT / name, package)
     print(f"  {sum(map(len, trees.values())):,} trees, package: {package}")
