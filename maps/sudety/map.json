@@ -1,0 +1,42 @@
+{
+  "id": "sudety",
+  "title": "Dolny Slask - Sudety",
+  "center": { "lat": 50.78, "lon": 16.12 },
+  "horizontal_scale": 5.5,
+  "vertical_scale": 2.75,
+  "height_scale": 500,
+  "sea_floor": -12,
+  "western_sides": ["west"],
+  "rivers": {
+    "Odra": 48,
+    "Bóbr": 30,
+    "Nysa Kłodzka": 30,
+    "Kaczawa": 26,
+    "Bystrzyca": 26,
+    "Kwisa": 26,
+    "Labe": 30,
+    "Jizera": 28,
+    "Nysa Szalona": 22,
+    "Strzegomka": 22,
+    "Ślęza": 22,
+    "Kamienna": 22,
+    "Ścinawka": 22,
+    "Stěnava": 22,
+    "Úpa": 24,
+    "Metuje": 24
+  },
+  "lakes": { "min_km2": 0.25, "skip_names": ["such", "osadow"] },
+  "forest": { "conifer_from_m": 250, "conifer_range_m": 450, "treeline_m": 1230 },
+  "rock": { "bare_from_m": 600, "alpine_from_m": 1250 },
+  "peaks": {
+    "Śnieżka": { "lat": 50.7360, "lon": 15.7399, "elevation_m": 1603 },
+    "Szrenica": { "lat": 50.7911, "lon": 15.5133, "elevation_m": 1362 },
+    "Wielka Sowa": { "lat": 50.6803, "lon": 16.4856, "elevation_m": 1015 },
+    "Skalnik": { "lat": 50.8083, "lon": 15.9000, "elevation_m": 945 },
+    "Waligóra": { "lat": 50.6811, "lon": 16.2783, "elevation_m": 936 },
+    "Szczeliniec Wielki": { "lat": 50.4858, "lon": 16.3433, "elevation_m": 919 },
+    "Chełmiec": { "lat": 50.7792, "lon": 16.2106, "elevation_m": 851 },
+    "Ślęża": { "lat": 50.8650, "lon": 16.7089, "elevation_m": 718 },
+    "Ostrzyca": { "lat": 51.0556, "lon": 15.7611, "elevation_m": 501 }
+  }
+}

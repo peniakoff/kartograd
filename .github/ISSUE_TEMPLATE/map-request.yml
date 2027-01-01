@@ -1,0 +1,20 @@
+name: Map request
+description: Suggest a region for a new map
+labels: [map request]
+body:
+  - type: input
+    id: region
+    attributes:
+      label: Region
+      description: Name and, if possible, coordinates of the centre
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes it interesting to play?
+  - type: input
+    id: scale
+    attributes:
+      label: Area or scale
+      placeholder: about 100 × 100 km, or 1:5

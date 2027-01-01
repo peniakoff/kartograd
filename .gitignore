@@ -1,0 +1,13 @@
+# Downloaded source data and generated maps
+data/
+build/
+
+# Python
+.venv/
+__pycache__/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

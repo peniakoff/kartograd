@@ -1,0 +1,24 @@
+name: Problem with a map
+description: The map does not install, load or look right
+labels: [bug]
+body:
+  - type: input
+    id: map
+    attributes:
+      label: Map and Kartograd version
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game version
+      placeholder: 1.2.0.9
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and where on the map?
+      description: Screenshots help. Paste the installer message if it failed.
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+numpy>=2.0
+pillow>=11.0
+pyproj>=3.7
+rasterio>=1.4
+shapely>=2.0
