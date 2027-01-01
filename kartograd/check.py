@@ -14,6 +14,23 @@ from .terrain import TREES
 
 PEAK_SEARCH = 14        # cells
 PEAK_TOLERANCE = 0.06   # share of the real elevation
+TREE_GAP, TREE_GAP_MAX = 0.05, 0.5      # metres; ground works in the editor leave a few trees slightly off
+
+
+def quadtree_covers(tree: bytes, expected: bytes, padding: float = 10) -> bool:
+    """Whether every node still encloses its terrain. The generator pads nodes, the game's editor does not."""
+    def ranges(data: bytes) -> tuple[np.ndarray, np.ndarray]:
+        nodes = np.frombuffer(data, "u1", offset=formats.QUADTREE_HEADER).reshape(-1, formats.NODE_SIZE)
+        return tuple(nodes[:, 21:45].copy().view("<f4")[:, [1, 4]].T)
+
+    if len(tree) != len(expected):
+        return False
+    (low, high), (expected_low, expected_high) = ranges(tree), ranges(expected)
+    slack = 0.05
+    return bool(
+        (low <= expected_low + padding + slack).all() and (high >= expected_high - padding - slack).all()
+        and (low >= expected_low - slack).all() and (high <= expected_high + slack + padding).all()
+    )
 
 
 def run(config: MapConfig) -> None:
@@ -46,16 +63,18 @@ def run(config: MapConfig) -> None:
 
     trees = np.concatenate([group["p"] for group in formats.read_trees((files / "trees.bin").read_bytes()).values()])
     x, y, z = trees.T.astype("f8")
-    gap = abs(sample(height, x, z) - y).max()
-    forest = (cover[cover_index(z), cover_index(x)] == TREES).mean()
-    print(f"  {len(trees):,} trees, at most {gap:.3f} m off the ground, {forest:.1%} on mapped forest")
-    if gap > 0.05 or (y < 0).any() or forest < 0.99:
+    gap = abs(sample(height, x, z) - y)
+    wooded = np.load(config.build_dir / "hills.npz")["wooded"]
+    added = wooded[cover_index(z, 1), cover_index(x, 1)]
+    forest = ((cover[cover_index(z), cover_index(x)] == TREES) | added).mean()
+    print(f"  {len(trees):,} trees, at most {gap.max():.3f} m off the ground, {forest:.1%} on mapped forest or added hills")
+    if np.quantile(gap, 0.9999) > TREE_GAP or gap.max() > TREE_GAP_MAX or (y < 0).any() or forest < 0.99:
         problems.append("trees do not match the terrain or the land cover")
 
     if (np.fromfile(files / "collision.dta", "<u2").reshape(GRID, GRID) != formats.collision(stored)).any():
         problems.append("collision.dta does not match heightmap.dds")
-    tree = (files / "quadtree.dta").read_bytes()
-    if tree != formats.write_quadtree(stored, config.height_scale, config.sea_floor):
+    tree, expected = (files / "quadtree.dta").read_bytes(), formats.write_quadtree(stored, config.height_scale, config.sea_floor)
+    if not quadtree_covers(tree, expected):
         problems.append("quadtree.dta does not match heightmap.dds")
     if problems:
         raise SystemExit("FAILED\n  " + "\n  ".join(problems))

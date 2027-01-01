@@ -51,6 +51,13 @@ class InstallTests(unittest.TestCase):
         self.assertNotEqual(self.install().returncode, 0)
         self.assertEqual(sorted(path.name for path in self.maps.iterdir()), ["1001 - Mine", "1002 - Test"])
 
+    def test_keeps_the_header_of_a_map_finished_in_the_editor(self):
+        (self.package / "files" / "headerE.bin").write_bytes(b"\x02" * 300)
+        self.assertEqual(self.install().returncode, 0)
+        header = (self.maps / "1001 - Test" / "headerE.bin").read_bytes()
+        self.assertEqual(header[:4] + header[54:], b"\x02" * 250)
+        self.assertEqual(header[4:54].decode("utf-16le").rstrip("\0"), "Test")
+
     def test_refuses_an_unknown_template(self):
         (self.game / "media_soviet" / "terrainblank" / "script.ini").write_text("$GRIDSIZE 32\n")
         self.assertNotEqual(self.install().returncode, 0)

@@ -7,6 +7,7 @@
   "height_scale": 500,
   "sea_floor": -12,
   "western_sides": ["west"],
+  "edge_hills": { "north": 105 },
   "rivers": {
     "Odra": 48,
     "Bóbr": 30,

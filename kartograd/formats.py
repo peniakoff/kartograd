@@ -113,13 +113,20 @@ def tree_cells(x: np.ndarray, z: np.ndarray) -> np.ndarray:
 
 def write_trees(groups: dict[str, np.ndarray]) -> bytes:
     """``groups`` maps a game tree model to an array of x, y, z positions."""
-    total = sum(len(points) for points in groups.values())
-    parts = [struct.pack("<II", len(groups), 20 * total + 68 * len(groups))]
+    records = {}
     for name, points in groups.items():
-        record = np.zeros(len(points), TREE_DTYPE)
+        record = records[name] = np.zeros(len(points), TREE_DTYPE)
         record["p"] = points
         record["cell"] = tree_cells(points[:, 0].astype("f8"), points[:, 2].astype("f8"))
-        parts.append(name.encode("ascii").ljust(64, b"\0") + struct.pack("<I", len(points)) + record.tobytes())
+    return pack_trees(records)
+
+
+def pack_trees(groups: dict[str, np.ndarray]) -> bytes:
+    """The opposite of ``read_trees``."""
+    total = sum(len(record) for record in groups.values())
+    parts = [struct.pack("<II", len(groups), 20 * total + 68 * len(groups))]
+    for name, record in groups.items():
+        parts.append(name.encode("ascii").ljust(64, b"\0") + struct.pack("<I", len(record)) + record.tobytes())
     parts.append(struct.pack("<I", 0))
     return b"".join(parts)
 

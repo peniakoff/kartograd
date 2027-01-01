@@ -45,8 +45,10 @@ $number = 1001
 while ($folders | Where-Object { $_.Name -like "$number - *" }) { $number++ }
 $target = Join-Path $maps "$number - $($map.title)"
 
-# Map name
-$header = [IO.File]::ReadAllBytes((Join-Path $template 'headerE.bin'))
+# Map name. A map finished in the editor brings its own header.
+$source = Join-Path $package 'files/headerE.bin'
+if (-not (Test-Path -LiteralPath $source)) { $source = Join-Path $template 'headerE.bin' }
+$header = [IO.File]::ReadAllBytes($source)
 $title = [Text.Encoding]::Unicode.GetBytes($map.title)
 if ($title.Length -gt 48) { throw 'The map title is too long.' }
 [Array]::Clear($header, 4, 50)

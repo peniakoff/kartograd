@@ -9,7 +9,7 @@ import shutil
 import numpy as np
 from PIL import Image
 
-from . import formats
+from . import formats, quarries
 from .config import CELL, GRID, HALF, ROOT, MapConfig
 from .terrain import TREES
 
@@ -31,7 +31,7 @@ def cover_index(a: np.ndarray, factor: int = 5) -> np.ndarray:
     return np.clip(((a + HALF + CELL / 2) / CELL * factor).astype(int), 0, GRID * factor - 1)
 
 
-def _noise(x, z, size: float, seed: int) -> np.ndarray:
+def noise(x, z, size: float, seed: int) -> np.ndarray:
     """Value noise that groups tree species into patches."""
     n = int(2 * HALF / size) + 3
     values = np.frombuffer(random.Random(seed).randbytes(4 * n * n), "<u4").reshape(n, n) / 2**32
@@ -44,7 +44,7 @@ def _noise(x, z, size: float, seed: int) -> np.ndarray:
     ) * f
 
 
-def _forest(config: MapConfig, height, ground, cover) -> dict[str, np.ndarray]:
+def _forest(config: MapConfig, natural, height, ground, cover, wooded) -> dict[str, np.ndarray]:
     settings = config.raw.get("forest", {})
     conifer_from, conifer_range = settings.get("conifer_from_m", 250), settings.get("conifer_range_m", 450)
     treeline = settings.get("treeline_m", 1230)
@@ -59,19 +59,22 @@ def _forest(config: MapConfig, height, ground, cover) -> dict[str, np.ndarray]:
     x = -edge + (column + 0.5 + (uniform(n * n) - 0.5) * 0.95) * SPACING
     z = -edge + (row + 0.5 + (uniform(n * n) - 0.5) * 0.95) * SPACING
     y, elevation = sample(height, x, z), sample(ground, x, z)
-    keep = (cover[cover_index(z), cover_index(x)] == TREES) & (y > 0.7)
-    x, y, z, elevation = x[keep], y[keep], z[keep], elevation[keep]
+    mapped = (cover[cover_index(z), cover_index(x)] == TREES) & (sample(natural, x, z) > 0.7)
+    added = ~mapped & wooded[cover_index(z, 1), cover_index(x, 1)] & (y > 0.7)
 
-    patch = 0.65 * _noise(x, z, 400, 1) + 0.35 * _noise(x, z, 120, 2)
-    conifers = np.clip((elevation - conifer_from) / conifer_range, 0, 1) * 0.62 + 0.32
-    conifer = patch * 0.75 + uniform(len(x)) * 0.25 < conifers
-    pick = uniform(len(x))
-    pines = np.array(MODELS[:4])[(pick * 4).astype(int)]
-    kind = np.where(conifer, pines, np.where(pick < 0.8, "strom", np.where(pick < 0.88, "topol", "kriak")))
-    shrub = (elevation > treeline) & (uniform(len(x)) < np.clip((elevation - treeline) / 120, 0, 1))
-    kind = np.where(shrub, np.where(pick < 0.5, "kriak", "kriak3"), kind)
-    points = np.c_[x, y, z]
-    return {name: points[kind == name] for name in MODELS}
+    def species(x, z, elevation) -> np.ndarray:
+        patch = 0.65 * noise(x, z, 400, 1) + 0.35 * noise(x, z, 120, 2)
+        conifers = np.clip((elevation - conifer_from) / conifer_range, 0, 1) * 0.62 + 0.32
+        conifer = patch * 0.75 + uniform(len(x)) * 0.25 < conifers
+        pick = uniform(len(x))
+        pines = np.array(MODELS[:4])[(pick * 4).astype(int)]
+        kind = np.where(conifer, pines, np.where(pick < 0.8, "strom", np.where(pick < 0.88, "topol", "kriak")))
+        shrub = (elevation > treeline) & (uniform(len(x)) < np.clip((elevation - treeline) / 120, 0, 1))
+        return np.where(shrub, np.where(pick < 0.5, "kriak", "kriak3"), kind)
+
+    # Added trees draw their random numbers last, so edge hills do not change the other forests.
+    groups = [(np.c_[x, y, z][keep], species(x[keep], z[keep], elevation[keep])) for keep in (mapped, added)]
+    return {name: np.concatenate([points[kind == name] for points, kind in groups]) for name in MODELS}
 
 
 def _rock(config: MapConfig, height, ground, cover) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -87,6 +90,7 @@ def _rock(config: MapConfig, height, ground, cover) -> tuple[np.ndarray, np.ndar
             alpine * np.clip((slope - 0.3) / 0.4, 0, 1),
         ),
     )
+    rock = np.maximum(rock, quarries.rock(config))
     rock[height < 0.7] = 0
     return rock, gx, gy
 
@@ -121,15 +125,19 @@ def _picture(height, rock, gx, gy, trees: dict[str, np.ndarray]) -> Image.Image:
 
 def build(config: MapConfig) -> None:
     source = config.build_dir
-    height, ground, cover = (np.load(source / f"{name}.npy") for name in ("height", "ground", "cover"))
+    natural, ground, cover = (np.load(source / f"{name}.npy") for name in ("height", "ground", "cover"))
+    hills = np.load(source / "hills.npz")
+    height = natural + hills["rise"]
     floor, scale = float(config.sea_floor), float(config.height_scale)
     height[[0, -1]] = floor                 # the game needs a zero line around the heightmap
     height[:, [0, -1]] = floor
     stored = ((height - floor) / scale).astype("<f4")
     if stored.min() < 0 or stored.max() >= 1:
         raise SystemExit("Terrain does not fit: increase height_scale or lower sea_floor")
-    trees = _forest(config, height, ground, cover)
+    trees = _forest(config, natural, height, ground, cover, hills["wooded"])
     rock, gx, gy = _rock(config, height, ground, cover)
+    dug = quarries.rock(config)
+    trees = {name: points[~quarries.cleared(dug, points[:, 0], points[:, 2])] for name, points in trees.items()}
 
     package = config.package_dir
     shutil.rmtree(package, ignore_errors=True)

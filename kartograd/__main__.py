@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+from pathlib import Path
 
 from . import __version__, config
 
@@ -44,10 +45,17 @@ STEPS = {"fetch": _fetch, "build": _build, "check": _check, "pack": _pack}
 def main() -> None:
     parser = argparse.ArgumentParser(prog="kartograd", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("step", choices=[*STEPS, "all"], help="what to do; 'all' runs every step in order")
+    parser.add_argument("step", choices=[*STEPS, "finish", "all"], help="what to do; 'all' runs every step in order")
     parser.add_argument("map", help="folder name in maps/")
+    parser.add_argument("saved", nargs="?", type=Path, help="for 'finish': the map folder saved by the game's editor")
     options = parser.parse_args()
     settings = config.load(options.map)
+    if options.step == "finish":
+        from . import finish
+
+        if not options.saved:
+            parser.error("finish needs the folder of the saved map")
+        return finish.run(settings, options.saved)
     for name in STEPS if options.step == "all" else [options.step]:
         STEPS[name](settings)
 
