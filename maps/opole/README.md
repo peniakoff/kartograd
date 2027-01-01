@@ -21,7 +21,7 @@ Silesia around Opole: the Odra valley with Krapkowice, Gogolin and Kędzierzyn-K
 
 About 81% of the land inside the border is nearly flat (below 10%), and 1% is steeper than 60%.
 
-**Rocky ground for gravel quarries:** Górażdże (the largest), Tarnów Opolski, Izbicko, Szymiszów, Strzelce Opolskie, Gogolin, Ligota Dolna, Folwark, Odra II in Opole, Rutki-Ligota, Gracze and Dębowiec. The sites are real quarries from OpenStreetMap, except Gogolin, whose place is approximate. They are drawn somewhat larger than in reality. How much a gravel quarry yields there has not been tested.
+**Rocky ground for gravel quarries:** Górażdże (the largest), Tarnów Opolski, Izbicko, Szymiszów, Strzelce Opolskie, Gogolin, Ligota Dolna, Folwark, Odra II in Opole, Rutki-Ligota, Gracze and Dębowiec. The sites are real quarries from OpenStreetMap, except Gogolin, whose place is approximate. They are drawn somewhat larger than in reality. A gravel quarry tried at Górażdże in the game showed a good source quality; the other sites have not been tried.
 
 ## Accuracy
 

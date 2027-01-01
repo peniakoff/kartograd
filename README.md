@@ -15,8 +15,8 @@ It is the sister project of [Kosmograd](https://github.com/peniakoff/kosmograd),
 
 | Map | Real area | Scale | Status |
 |---|---|---|---|
-| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, loads in the game |
-| [Śląsk, okolice Opola](maps/opole/README.md) (Poland, Czechia) | 80 × 80 km | 1:4 | In preparation, customs houses placed, not yet played |
+| [Dolny Śląsk: Sudety](maps/sudety/README.md) (Poland, Czechia) | 110 × 110 km | 1:5.5 | Preview, customs houses placed |
+| [Śląsk, okolice Opola](maps/opole/README.md) (Poland, Czechia) | 80 × 80 km | 1:4 | Preview, customs houses placed |
 
 ## Install a map
 

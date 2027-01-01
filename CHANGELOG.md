@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (preview)
 
 - New map: **Śląsk, okolice Opola**, 80 × 80 km at 1:4, with rocky ground for gravel quarries at twelve real quarry sites.
 - Dolny Śląsk: Sudety: wooded hills along the northern edge hide the sea around the map.
